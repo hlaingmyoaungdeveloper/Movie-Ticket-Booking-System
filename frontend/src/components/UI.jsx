@@ -28,8 +28,8 @@ export function PageHeader({ title, description, children }) {
   return <header className="page-header"><div><h1>{title}</h1>{description && <p>{description}</p>}</div>{children && <div className="header-actions">{children}</div>}</header>
 }
 export function State({ loading, error, empty, onRetry, icon = 'film', children }) {
-  if (loading) return <div className="state-panel" role="status"><span className="spinner"/><h3>Loading…</h3></div>
-  if (error) return <div className="state-panel" role="alert"><span className="state-icon error-icon"><Icon name="alert" size={28}/></span><h3>Something went wrong</h3><p>{error}</p>{onRetry && <button className="btn secondary" onClick={onRetry}>Try again</button>}</div>
+  if (loading) return <div className="state-panel" role="status"><span className="spinner" aria-hidden="true"/><h3>Loading…</h3></div>
+  if (error) return <div className="state-panel" role="alert"><span className="state-icon error-icon"><Icon name="alert" size={28}/></span><h3>Could not load data</h3><p>{error}</p>{onRetry && <button className="btn secondary" onClick={onRetry}>Try again</button>}</div>
   if (empty) return <div className="state-panel"><span className="state-icon"><Icon name={icon} size={28}/></span><h3>{empty}</h3>{children}</div>
   return children
 }
@@ -83,4 +83,5 @@ export function DataTable({ columns, rows, rowKey, pageSize = 10, caption }) {
   const start = current * pageSize
   return <section className="table-card"><div className="table-scroll" tabIndex={0} aria-label={caption}><table><caption className="sr-only">{caption}</caption><thead><tr><th scope="col" className="number-column">No.</th>{columns.map(c => <th scope="col" key={c.label}>{c.label}</th>)}</tr></thead><tbody>{rows.slice(start, start + pageSize).map((row, i) => <tr key={rowKey(row)}><td className="number-column">{start + i + 1}</td>{columns.map(c => <td key={c.label}>{c.render(row)}</td>)}</tr>)}</tbody></table></div><div className="table-footer"><span>Showing {rows.length ? start + 1 : 0}–{Math.min(start + pageSize, rows.length)} of {rows.length}</span><div className="pagination"><button className="btn secondary small" disabled={current === 0} onClick={() => setPage(current - 1)}>Previous</button><span>{current + 1} / {totalPages}</span><button className="btn secondary small" disabled={current === totalPages - 1} onClick={() => setPage(current + 1)}>Next</button></div></div></section>
 }
+
 
